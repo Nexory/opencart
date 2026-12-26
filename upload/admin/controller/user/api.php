@@ -235,8 +235,7 @@ class Api extends \Opencart\System\Engine\Controller {
 			$data['username'] = '';
 		}
 
-		// Whoever knows the key can change orders and subscriptions with it
-		if (!empty($api_info) && $this->canGrant()) {
+		if (!empty($api_info)) {
 			$data['key'] = $api_info['key'];
 		} else {
 			$data['key'] = '';
@@ -246,6 +245,11 @@ class Api extends \Opencart\System\Engine\Controller {
 			$data['status'] = $api_info['status'];
 		} else {
 			$data['status'] = 0;
+		}
+
+		// Whoever knows the key can change orders and subscriptions with it
+		if (!$this->canGrant()) {
+			$data['key'] = '';
 		}
 
 		// IP

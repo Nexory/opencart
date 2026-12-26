@@ -48,6 +48,7 @@ $_['tab_login']             = 'Connexion';
 // Erreur
 $_['error_permission']      = 'Attention: Vous n\'avez pas la permission de modifier les utilisateurs!';
 $_['error_account']         = 'Attention: Vous ne pouvez pas supprimer votre propre compte!';
+$_['error_own_account']     = 'Attention: Vous ne pouvez pas désactiver votre propre compte ni le déplacer vers un groupe d\'utilisateurs sans les permissions sur les utilisateurs et les groupes d\'utilisateurs!';
 $_['error_login']           = 'Attention: La connexion de l\'utilisateur n\'existe pas!';
 $_['error_user_group']      = 'Attention: Le groupe d\'utilisateurs n\'existe pas!';
 $_['error_username']        = 'Le nom d\'utilisateur doit contenir entre 3 et 20 caractères!';

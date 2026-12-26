@@ -617,6 +617,9 @@ class User extends \Opencart\System\Engine\Controller {
 				$json['error']['warning'] = $this->language->get('error_user_group');
 			} elseif ($missing) {
 				$json['error']['warning'] = sprintf($this->language->get('error_grant'), $missing);
+			} elseif ((int)$post_info['user_id'] == $this->user->getId() && $this->user->hasFullAccess() && (!$post_info['status'] || !$this->user->hasFullAccess($user_group_info['permission']))) {
+				// Without another administrator nobody could undo it
+				$json['error']['warning'] = $this->language->get('error_own_account');
 			}
 		}
 
@@ -818,6 +821,14 @@ class User extends \Opencart\System\Engine\Controller {
 
 		if (!$authorize_info) {
 			$json['error'] = $this->language->get('error_authorize');
+		}
+
+		if (!$json) {
+			$missing = $this->getMissingPermission((int)$authorize_info['user_id']);
+
+			if ($missing) {
+				$json['error'] = sprintf($this->language->get('error_grant'), $missing);
+			}
 		}
 
 		if (!$json) {
